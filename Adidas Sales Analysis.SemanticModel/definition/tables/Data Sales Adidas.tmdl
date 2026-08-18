@@ -1,0 +1,134 @@
+table 'Data Sales Adidas'
+	lineageTag: 2b1161a2-8450-46e1-ba11-3ee0b3e5801d
+
+	column Retailer
+		dataType: string
+		lineageTag: 7ab69f46-368b-4bf9-a17a-b9f04207f87b
+		summarizeBy: none
+		sourceColumn: Retailer
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Retailer ID'
+		dataType: int64
+		formatString: 0
+		lineageTag: f755e454-96d9-4ddb-b32d-feefb0c34dd6
+		summarizeBy: count
+		sourceColumn: Retailer ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Invoice Date'
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 15207ede-4f7d-43f7-aed1-681413a738fa
+		summarizeBy: none
+		sourceColumn: Invoice Date
+
+		variation Variation
+			isDefault
+			relationship: 724c07b4-f108-4aa7-83d4-1d9b60b363cb
+			defaultHierarchy: LocalDateTable_f277196a-850c-44fc-9ab0-92f29177de39.'Date Hierarchy'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Region
+		dataType: string
+		lineageTag: 817ad339-40ab-4725-87ab-28f114499be6
+		summarizeBy: none
+		sourceColumn: Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		lineageTag: e53ea4fd-4a43-4a4f-a8db-dc01fa5cf5c0
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: 47dc8b9b-7ef6-4c31-b154-919d2ead5c97
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column Product
+		dataType: string
+		lineageTag: f1293e93-44e5-40e8-9e59-ef53572689ef
+		summarizeBy: none
+		sourceColumn: Product
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Price per Unit'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: b4a50904-54bf-499d-a83a-d89315326913
+		summarizeBy: sum
+		sourceColumn: Price per Unit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 2741d4b5-97a6-4da8-a9c9-d42f68052881
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Total Sales'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1482b1bd-37b7-4fec-b280-e95a590243b7
+		summarizeBy: sum
+		sourceColumn: Total Sales
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating Profit'
+		dataType: double
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 1a12b067-4ba6-433f-b01a-2a4eba23c7e0
+		summarizeBy: sum
+		sourceColumn: Operating Profit
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Operating Margin'
+		dataType: double
+		formatString: 0%;-0%;0%
+		lineageTag: 78248dc5-03aa-49aa-85d2-02269103a8c4
+		summarizeBy: sum
+		sourceColumn: Operating Margin
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Sales Method'
+		dataType: string
+		lineageTag: 979e466f-dd3f-4ec9-ad5f-c9908beb3fe8
+		summarizeBy: none
+		sourceColumn: Sales Method
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Data Sales Adidas' = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents("C:\Users\User\Downloads\Adidas US Sales Datasets.xlsx"), null, true),
+				    #"Data Sales Adidas_Sheet" = Source{[Item="Data Sales Adidas",Kind="Sheet"]}[Data],
+				    #"Promoted Headers" = Table.PromoteHeaders(#"Data Sales Adidas_Sheet", [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Retailer", type text}, {"Retailer ID", Int64.Type}, {"Invoice Date", type date}, {"Region", type text}, {"State", type text}, {"City", type text}, {"Product", type text}, {"Price per Unit", type number}, {"Units Sold", Int64.Type}, {"Total Sales", type number}, {"Operating Profit", type number}, {"Operating Margin", type number}, {"Sales Method", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

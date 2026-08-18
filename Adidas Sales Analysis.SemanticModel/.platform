@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Adidas Sales Analysis"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7668859f-396d-4a52-92a9-e43ee720e81f"
+  }
+}
